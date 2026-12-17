@@ -1,0 +1,713 @@
+
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Vicente ou Aurora?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+
+margin:0;
+
+background:#faf7f0;
+
+color:#695b49;
+
+font:500 15px 'Quicksand',sans-serif;
+
+text-align:center
+
+}
+
+header{
+
+padding:45px 20px 65px;
+
+background:radial-gradient(ellipse at center,#fffdf8,#eee3d1);
+
+border-bottom:1px solid #d9c6a8
+
+}
+
+section{
+
+max-width:650px;
+
+margin:auto;
+
+padding:48px 24px
+
+}
+
+h1{
+
+font-family:'Great Vibes',cursive;
+
+font-size:clamp(60px,14vw,100px);
+
+font-weight:400;
+
+line-height:1.05;
+
+color:#a0875e;
+
+margin:20px 0
+
+}
+
+h1 span{
+
+display:block;
+
+font:italic 25px 'Cormorant Garamond',serif;
+
+margin:8px
+
+}
+
+h2{
+
+font:500 36px 'Cormorant Garamond',serif;
+
+color:#947b55;
+
+margin:15px 0
+
+}
+
+small{
+
+font-size:11px;
+
+letter-spacing:5px
+
+}
+
+p{line-height:1.9}
+
+.signature{
+
+font:34px 'Great Vibes',cursive;
+
+color:#a0875e
+
+}
+
+hr{
+
+border:0;
+
+border-top:1px solid #cdb895;
+
+width:75px;
+
+margin:25px auto
+
+}
+
+.ornament{
+
+font-size:25px;
+
+color:#b49a70;
+
+margin:20px
+
+}
+
+button,.btn{
+
+display:inline-block;
+
+background:#a28b67;
+
+color:white;
+
+padding:14px 24px;
+
+border:1px solid #a28b67;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font:600 14px 'Quicksand',sans-serif;
+
+margin:5px;
+
+cursor:pointer
+
+}
+
+button.selected{
+
+background:#6e6048;
+
+outline:3px solid #e5d5ba
+
+}
+
+input,select{
+
+width:100%;
+
+padding:14px;
+
+border:1px solid #d7c8b0;
+
+background:#fffefa;
+
+color:#695b49;
+
+border-radius:12px;
+
+font:inherit;
+
+margin:8px 0 18px
+
+}
+
+label{
+
+display:block;
+
+text-align:left
+
+}
+
+.sizes{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:14px
+
+}
+
+.sizes div,.gift{
+
+padding:20px;
+
+border:1px solid #d8c7ac;
+
+border-radius:20px;
+
+background:#fffdf8
+
+}
+
+.sizes h2{margin:8px}
+
+.note{
+
+font-size:12px;
+
+color:#89775e
+
+}
+
+.gift{margin:15px 0}
+
+footer{
+
+padding:45px 24px;
+
+background:#eee4d4
+
+}
+
+.varal{
+
+width:100%;
+
+max-width:360px;
+
+height:auto;
+
+margin:10px auto 25px
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<svg class="varal" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<linearGradient id="bege" x2="1" y2="1">
+
+<stop stop-color="#f1e6d5"/>
+
+<stop offset="1" stop-color="#cdb89a"/>
+
+</linearGradient>
+
+<linearGradient id="creme" x2="1" y2="1">
+
+<stop stop-color="#fffdf5"/>
+
+<stop offset="1" stop-color="#dfd1b9"/>
+
+</linearGradient>
+
+</defs>
+
+<path d="M5 20 Q180 85 355 20"
+
+fill="none" stroke="#aa9370" stroke-width="2"/>
+
+<g transform="translate(40 35) rotate(9)">
+
+<path d="M18 0 L0 12 L10 32 L23 24
+
+L23 65 Q40 82 57 65 L57 24
+
+L70 32 L80 12 L62 0
+
+Q40 20 18 0Z"
+
+fill="url(#bege)" stroke="#bda789"/>
+
+<path d="M30 64 Q40 55 50 64"
+
+fill="none" stroke="#bda789"/>
+
+<rect x="15" y="-7" width="5" height="16" rx="2" fill="#ac8f65"/>
+
+<rect x="60" y="-7" width="5" height="16" rx="2" fill="#ac8f65"/>
+
+</g>
+
+<g transform="translate(145 53)">
+
+<path d="M0 0 H65 V36 L55 76 H35
+
+L32 43 L29 76 H9 L0 36Z"
+
+fill="url(#creme)" stroke="#c6b398"/>
+
+<path d="M0 12 H65" stroke="#c6b398" fill="none"/>
+
+<rect x="5" y="-8" width="5" height="16" rx="2" fill="#ac8f65"/>
+
+<rect x="55" y="-8" width="5" height="16" rx="2" fill="#ac8f65"/>
+
+</g>
+
+<g transform="translate(242 45) rotate(-10)">
+
+<path d="M8 0 H29 V34
+
+Q52 34 50 52 Q45 65 20 60
+
+L8 48Z"
+
+fill="url(#bege)" stroke="#bda789"/>
+
+<path d="M8 12 H29" stroke="#bda789"/>
+
+<rect x="14" y="-8" width="5" height="16" rx="2" fill="#ac8f65"/>
+
+</g>
+
+<g fill="#c3aa81" opacity=".65">
+
+<path d="M25 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z"/>
+
+<path d="M330 100 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z"/>
+
+<circle cx="110" cy="145" r="3"/>
+
+<circle cx="260" cy="143" r="3"/>
+
+</g>
+
+</svg>
+
+<small>CHÁ REVELAÇÃO</small>
+
+<p>Do nosso amor nasceu o mais lindo dos segredos.</p>
+
+<h1>Vicente<span>ou</span>Aurora?</h1>
+
+<div class="ornament">❦</div>
+
+<p class="signature">Geovana &amp; Michael</p>
+
+<a class="btn" href="#evento">Abrir convite</a>
+
+</header>
+
+<section id="evento">
+
+<div class="ornament">✧</div>
+
+<h2>Uma doce espera</h2>
+
+<p>Com o coração transbordando de amor, convidamos você para compartilhar conosco a alegria de descobrir quem está chegando para transformar nossas vidas.</p>
+
+<hr>
+
+<h2>16 de janeiro de 2027</h2>
+
+<p>Sábado, a partir das 12h</p>
+
+<p>
+
+Rua FN 30, Quadra 33, Lote 04<br>
+
+Jardim Fonte Nova<br>
+
+Goiânia – GO
+
+</p>
+
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+FN+30+Quadra+33+Lote+04+Jardim+Fonte+Nova+Goiania+GO">
+
+Google Maps
+
+</a>
+
+<a class="btn" href="https://waze.com/ul?q=Rua%20FN%2030%20Quadra%2033%20Lote%2004%20Jardim%20Fonte%20Nova%20Goiania&amp;navigate=yes">
+
+Waze
+
+</a>
+
+<p class="note">
+
+Para os convidados que desejarem consumir bebidas alcoólicas, pedimos gentilmente que tragam a bebida de sua preferência.
+
+</p>
+
+</section>
+
+<hr>
+
+<section>
+
+<div class="ornament">♡</div>
+
+<h2>Qual é o seu palpite?</h2>
+
+<p>Um pequeno segredo e dois nomes que já carregam todo o nosso amor.</p>
+
+<div class="sizes">
+
+<div>
+
+<p class="signature">Vicente</p>
+
+<button id="vVicente" type="button" onclick="votar('Vicente')">
+
+Meu palpite
+
+</button>
+
+</div>
+
+<div>
+
+<p class="signature">Aurora</p>
+
+<button id="vAurora" type="button" onclick="votar('Aurora')">
+
+Meu palpite
+
+</button>
+
+</div>
+
+</div>
+
+<p id="votoMensagem" role="status"></p>
+
+</section>
+
+<hr>
+
+<section>
+
+<div class="ornament">❦</div>
+
+<h2>Um carinho para o nosso bebê</h2>
+
+<p>Para acolher nosso pequeno amor que está chegando, escolhemos as fraldinhas como presente do nosso chá revelação. Selecione abaixo o tamanho e a marca de sua preferência.</p>
+
+<div class="sizes">
+
+<div><h2>P</h2>4 pacotes</div>
+
+<div><h2>M</h2>15 pacotes</div>
+
+<div><h2>G</h2>15 pacotes</div>
+
+<div><h2>XG</h2>3 pacotes</div>
+
+</div>
+
+<p class="note">Quantidades iniciais planejadas.</p>
+
+<p>
+
+Pampers Premium Care<br>
+
+Pampers Confort Sec<br>
+
+Huggies Natural Care
+
+</p>
+
+<a class="btn" href="#confirmacao">
+
+Escolher fraldinhas
+
+</a>
+
+</section>
+
+<hr>
+
+<section id="confirmacao">
+
+<div class="ornament">✧</div>
+
+<h2>Confirme sua presença</h2>
+
+<p>Será uma alegria ter você conosco!</p>
+
+<form id="rsvp">
+
+<input type="hidden" name="palpite" id="palpite">
+
+<label>
+
+Nome do responsável
+
+<input name="familia" required>
+
+</label>
+
+<label>
+
+Quantidade de adultos
+
+<input name="adultos" type="number" min="1" max="76" value="1" required>
+
+</label>
+
+<label>
+
+Quantidade de crianças
+
+<input name="criancas" type="number" min="0" max="76" value="0" required>
+
+</label>
+
+<h2>Escolha suas fraldinhas</h2>
+
+<div id="presentes"></div>
+
+<button type="button" onclick="adicionar()">
+
++ Adicionar fraldinhas
+
+</button>
+
+<p>
+
+<button type="submit">
+
+Confirmar presença
+
+</button>
+
+</p>
+
+<p id="mensagem" role="status"></p>
+
+</form>
+
+<p class="note">
+
+Versão demonstrativa. As confirmações e reservas ainda não são registradas.
+
+</p>
+
+</section>
+
+<footer>
+
+<div class="ornament">♡</div>
+
+<p>Mal podemos esperar para compartilhar esse momento com vocês!</p>
+
+<hr>
+
+<p>Com carinho,</p>
+
+<p class="signature">
+
+Geovana &amp; Michael
+
+</p>
+
+<p>e nosso pequeno grande amor.</p>
+
+</footer>
+
+<script>
+
+const limites={P:4,M:15,G:15,XG:3};
+
+function votar(nome){
+
+document.getElementById('palpite').value=nome;
+
+document.getElementById('votoMensagem').textContent=
+
+'Seu palpite: '+nome+'!';
+
+document.getElementById('vVicente').classList.toggle(
+
+'selected',nome==='Vicente');
+
+document.getElementById('vAurora').classList.toggle(
+
+'selected',nome==='Aurora');
+
+}
+
+function adicionar(){
+
+const caixa=document.createElement('div');
+
+caixa.className='gift';
+
+caixa.innerHTML=`
+
+<label>Tamanho
+
+<select class="tamanho" required>
+
+<option value="">Selecione</option>
+
+<option>P</option>
+
+<option>M</option>
+
+<option>G</option>
+
+<option>XG</option>
+
+</select>
+
+</label>
+
+<label>Marca
+
+<select class="marca" required>
+
+<option value="">Selecione</option>
+
+<option>Pampers Premium Care</option>
+
+<option>Pampers Confort Sec</option>
+
+<option>Huggies Natural Care</option>
+
+</select>
+
+</label>
+
+<label>Quantidade de pacotes
+
+<input class="quantidade" type="number" min="1" max="15" value="1" required>
+
+</label>
+
+<button type="button" class="remover">
+
+Remover
+
+</button>
+
+`;
+
+caixa.querySelector('.remover').onclick=()=>{
+
+if(document.querySelectorAll('.gift').length>1){
+
+caixa.remove();
+
+}
+
+};
+
+document.getElementById('presentes').appendChild(caixa);
+
+}
+
+adicionar();
+
+document.getElementById('rsvp').onsubmit=e=>{
+
+e.preventDefault();
+
+const totais={P:0,M:0,G:0,XG:0};
+
+const mensagem=document.getElementById('mensagem');
+
+for(const item of document.querySelectorAll('.gift')){
+
+const tamanho=item.querySelector('.tamanho').value;
+
+const quantidade=Number(item.querySelector('.quantidade').value);
+
+totais[tamanho]+=quantidade;
+
+if(totais[tamanho]>limites[tamanho]){
+
+mensagem.textContent=
+
+'A quantidade selecionada ultrapassa o limite inicial do tamanho '+tamanho+'.';
+
+return;
+
+}
+
+}
+
+mensagem.textContent=
+
+'Prévia preenchida com sucesso! Nenhuma confirmação ou reserva foi registrada.';
+
+};
+
+</script>
+
+</body>
+
+</html>
