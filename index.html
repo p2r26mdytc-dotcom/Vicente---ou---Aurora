@@ -18,13 +18,11 @@
 
 *{box-sizing:border-box}
 
-html{scroll-behavior:smooth}
-
 body{
 
 margin:0;
 
-background:#faf7f0;
+background:radial-gradient(ellipse at center,#fffdf8,#eee3d1);
 
 color:#695b49;
 
@@ -34,39 +32,57 @@ text-align:center
 
 }
 
-header{
+.tela{
 
-padding:45px 20px 65px;
+display:none;
 
-background:radial-gradient(ellipse at center,#fffdf8,#eee3d1);
-
-border-bottom:1px solid #d9c6a8
-
-}
-
-section{
+min-height:100svh;
 
 max-width:650px;
 
 margin:auto;
 
-padding:48px 24px
+padding:40px 25px;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center
+
+}
+
+.tela.ativa{
+
+display:flex;
+
+animation:entrada .65s ease both
+
+}
+
+@keyframes entrada{
+
+from{opacity:0;transform:translateY(14px)}
+
+to{opacity:1;transform:translateY(0)}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+.tela.ativa{animation:none}
 
 }
 
 h1{
 
-font-family:'Great Vibes',cursive;
-
-font-size:clamp(60px,14vw,100px);
-
-font-weight:400;
-
-line-height:1.05;
+font:400 clamp(65px,16vw,105px) 'Great Vibes',cursive;
 
 color:#a0875e;
 
-margin:20px 0
+line-height:1.05;
+
+margin:25px 0
 
 }
 
@@ -74,15 +90,15 @@ h1 span{
 
 display:block;
 
-font:italic 25px 'Cormorant Garamond',serif;
+font:italic 26px 'Cormorant Garamond',serif;
 
-margin:8px
+margin:10px
 
 }
 
 h2{
 
-font:500 36px 'Cormorant Garamond',serif;
+font:500 38px 'Cormorant Garamond',serif;
 
 color:#947b55;
 
@@ -100,11 +116,21 @@ letter-spacing:5px
 
 p{line-height:1.9}
 
-.signature{
+.assinatura{
 
-font:34px 'Great Vibes',cursive;
+font:36px 'Great Vibes',cursive;
 
-color:#a0875e
+color:#947b55
+
+}
+
+.ornamento{
+
+font-size:30px;
+
+color:#b49a70;
+
+margin:15px
 
 }
 
@@ -117,16 +143,6 @@ border-top:1px solid #cdb895;
 width:75px;
 
 margin:25px auto
-
-}
-
-.ornament{
-
-font-size:25px;
-
-color:#b49a70;
-
-margin:20px
 
 }
 
@@ -154,11 +170,43 @@ cursor:pointer
 
 }
 
-button.selected{
+.voltar{
+
+background:transparent;
+
+color:#947b55
+
+}
+
+.selecionado{
 
 background:#6e6048;
 
 outline:3px solid #e5d5ba
+
+}
+
+.navegacao{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+margin-top:25px
+
+}
+
+.progresso{
+
+color:#a0875e;
+
+font-size:11px;
+
+letter-spacing:5px;
+
+margin-top:25px
 
 }
 
@@ -190,19 +238,29 @@ text-align:left
 
 }
 
-.sizes{
+form,#presentes{
+
+width:100%;
+
+max-width:450px
+
+}
+
+.grade{
 
 display:grid;
 
 grid-template-columns:1fr 1fr;
 
-gap:14px
+gap:12px;
+
+width:100%
 
 }
 
-.sizes div,.gift{
+.cartao,.presente{
 
-padding:20px;
+padding:18px;
 
 border:1px solid #d8c7ac;
 
@@ -212,9 +270,13 @@ background:#fffdf8
 
 }
 
-.sizes h2{margin:8px}
+.cartao h2{margin:5px}
 
-.note{
+.cartao .assinatura{margin:12px 0}
+
+.presente{margin:15px 0}
+
+.nota{
 
 font-size:12px;
 
@@ -222,25 +284,21 @@ color:#89775e
 
 }
 
-.gift{margin:15px 0}
-
-footer{
-
-padding:45px 24px;
-
-background:#eee4d4
-
-}
-
 .varal{
 
 width:100%;
 
-max-width:360px;
+max-width:340px;
 
-height:auto;
+margin-bottom:25px
 
-margin:10px auto 25px
+}
+
+.erro{
+
+color:#995b48;
+
+font-size:14px
 
 }
 
@@ -250,9 +308,11 @@ margin:10px auto 25px
 
 <body>
 
-<header>
+<!-- TELA 1: CAPA -->
 
-<svg class="varal" viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg">
+<section class="tela ativa" id="tela1">
+
+<svg class="varal" viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
 
 <defs>
 
@@ -264,35 +324,15 @@ margin:10px auto 25px
 
 </linearGradient>
 
-<linearGradient id="creme" x2="1" y2="1">
-
-<stop stop-color="#fffdf5"/>
-
-<stop offset="1" stop-color="#dfd1b9"/>
-
-</linearGradient>
-
 </defs>
 
-<path d="M5 20 Q180 85 355 20"
-
-fill="none" stroke="#aa9370" stroke-width="2"/>
+<path d="M5 20 Q180 85 355 20" fill="none" stroke="#aa9370" stroke-width="2"/>
 
 <g transform="translate(40 35) rotate(9)">
 
-<path d="M18 0 L0 12 L10 32 L23 24
+<path d="M18 0 L0 12 L10 32 L23 24 L23 65 Q40 82 57 65 L57 24 L70 32 L80 12 L62 0 Q40 20 18 0Z" fill="url(#bege)" stroke="#bda789"/>
 
-L23 65 Q40 82 57 65 L57 24
-
-L70 32 L80 12 L62 0
-
-Q40 20 18 0Z"
-
-fill="url(#bege)" stroke="#bda789"/>
-
-<path d="M30 64 Q40 55 50 64"
-
-fill="none" stroke="#bda789"/>
+<path d="M30 64 Q40 55 50 64" fill="none" stroke="#bda789"/>
 
 <rect x="15" y="-7" width="5" height="16" rx="2" fill="#ac8f65"/>
 
@@ -302,13 +342,9 @@ fill="none" stroke="#bda789"/>
 
 <g transform="translate(145 53)">
 
-<path d="M0 0 H65 V36 L55 76 H35
+<path d="M0 0 H65 V36 L55 76 H35 L32 43 L29 76 H9 L0 36Z" fill="#f3eadb" stroke="#c6b398"/>
 
-L32 43 L29 76 H9 L0 36Z"
-
-fill="url(#creme)" stroke="#c6b398"/>
-
-<path d="M0 12 H65" stroke="#c6b398" fill="none"/>
+<path d="M0 12 H65" stroke="#c6b398"/>
 
 <rect x="5" y="-8" width="5" height="16" rx="2" fill="#ac8f65"/>
 
@@ -318,29 +354,17 @@ fill="url(#creme)" stroke="#c6b398"/>
 
 <g transform="translate(242 45) rotate(-10)">
 
-<path d="M8 0 H29 V34
-
-Q52 34 50 52 Q45 65 20 60
-
-L8 48Z"
-
-fill="url(#bege)" stroke="#bda789"/>
-
-<path d="M8 12 H29" stroke="#bda789"/>
+<path d="M8 0 H29 V34 Q52 34 50 52 Q45 65 20 60 L8 48Z" fill="url(#bege)" stroke="#bda789"/>
 
 <rect x="14" y="-8" width="5" height="16" rx="2" fill="#ac8f65"/>
 
 </g>
 
-<g fill="#c3aa81" opacity=".65">
+<g fill="#c3aa81">
 
 <path d="M25 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z"/>
 
 <path d="M330 100 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z"/>
-
-<circle cx="110" cy="145" r="3"/>
-
-<circle cx="260" cy="143" r="3"/>
 
 </g>
 
@@ -352,17 +376,21 @@ fill="url(#bege)" stroke="#bda789"/>
 
 <h1>Vicente<span>ou</span>Aurora?</h1>
 
-<div class="ornament">❦</div>
+<div class="ornamento">❦</div>
 
-<p class="signature">Geovana &amp; Michael</p>
+<p class="assinatura">Geovana &amp; Michael</p>
 
-<a class="btn" href="#evento">Abrir convite</a>
+<button onclick="mostrar(2)">Abrir convite →</button>
 
-</header>
+<div class="progresso">● ○ ○ ○ ○ ○</div>
 
-<section id="evento">
+</section>
 
-<div class="ornament">✧</div>
+<!-- TELA 2: INFORMAÇÕES -->
+
+<section class="tela" id="tela2">
+
+<div class="ornamento">✧</div>
 
 <h2>Uma doce espera</h2>
 
@@ -384,59 +412,53 @@ Goiânia – GO
 
 </p>
 
-<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+FN+30+Quadra+33+Lote+04+Jardim+Fonte+Nova+Goiania+GO">
+<div>
 
-Google Maps
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+FN+30+Quadra+33+Lote+04+Jardim+Fonte+Nova+Goiania+GO">Google Maps</a>
 
-</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://waze.com/ul?q=Rua%20FN%2030%20Quadra%2033%20Lote%2004%20Jardim%20Fonte%20Nova%20Goiania&amp;navigate=yes">Waze</a>
 
-<a class="btn" href="https://waze.com/ul?q=Rua%20FN%2030%20Quadra%2033%20Lote%2004%20Jardim%20Fonte%20Nova%20Goiania&amp;navigate=yes">
+</div>
 
-Waze
+<p class="nota">Para os convidados que desejarem consumir bebidas alcoólicas, pedimos gentilmente que tragam a bebida de sua preferência.</p>
 
-</a>
+<div class="navegacao">
 
-<p class="note">
+<button class="voltar" onclick="mostrar(1)">← Voltar</button>
 
-Para os convidados que desejarem consumir bebidas alcoólicas, pedimos gentilmente que tragam a bebida de sua preferência.
+<button onclick="mostrar(3)">Continuar →</button>
 
-</p>
+</div>
+
+<div class="progresso">○ ● ○ ○ ○ ○</div>
 
 </section>
 
-<hr>
+<!-- TELA 3: PALPITE -->
 
-<section>
+<section class="tela" id="tela3">
 
-<div class="ornament">♡</div>
+<div class="ornamento">♡</div>
 
 <h2>Qual é o seu palpite?</h2>
 
 <p>Um pequeno segredo e dois nomes que já carregam todo o nosso amor.</p>
 
-<div class="sizes">
+<div class="grade">
 
-<div>
+<div class="cartao">
 
-<p class="signature">Vicente</p>
+<p class="assinatura">Vicente</p>
 
-<button id="vVicente" type="button" onclick="votar('Vicente')">
-
-Meu palpite
-
-</button>
+<button id="vVicente" aria-pressed="false" onclick="votar('Vicente')">Meu palpite</button>
 
 </div>
 
-<div>
+<div class="cartao">
 
-<p class="signature">Aurora</p>
+<p class="assinatura">Aurora</p>
 
-<button id="vAurora" type="button" onclick="votar('Aurora')">
-
-Meu palpite
-
-</button>
+<button id="vAurora" aria-pressed="false" onclick="votar('Aurora')">Meu palpite</button>
 
 </div>
 
@@ -444,55 +466,65 @@ Meu palpite
 
 <p id="votoMensagem" role="status"></p>
 
+<div class="navegacao">
+
+<button class="voltar" onclick="mostrar(2)">← Voltar</button>
+
+<button onclick="mostrar(4)">Continuar →</button>
+
+</div>
+
+<div class="progresso">○ ○ ● ○ ○ ○</div>
+
 </section>
 
-<hr>
+<!-- TELA 4: FRALDINHAS -->
 
-<section>
+<section class="tela" id="tela4">
 
-<div class="ornament">❦</div>
+<div class="ornamento">❦</div>
 
 <h2>Um carinho para o nosso bebê</h2>
 
 <p>Para acolher nosso pequeno amor que está chegando, escolhemos as fraldinhas como presente do nosso chá revelação. Selecione abaixo o tamanho e a marca de sua preferência.</p>
 
-<div class="sizes">
+<div class="grade">
 
-<div><h2>P</h2>4 pacotes</div>
+<div class="cartao"><h2>P</h2>4 pacotes</div>
 
-<div><h2>M</h2>15 pacotes</div>
+<div class="cartao"><h2>M</h2>15 pacotes</div>
 
-<div><h2>G</h2>15 pacotes</div>
+<div class="cartao"><h2>G</h2>15 pacotes</div>
 
-<div><h2>XG</h2>3 pacotes</div>
+<div class="cartao"><h2>XG</h2>3 pacotes</div>
 
 </div>
 
-<p class="note">Quantidades iniciais planejadas.</p>
+<p class="nota">Quantidades iniciais planejadas.</p>
 
-<p>
+<div id="presentes"></div>
 
-Pampers Premium Care<br>
+<button onclick="adicionar()">+ Adicionar fraldinhas</button>
 
-Pampers Confort Sec<br>
+<p class="erro" id="erroFraldas" role="alert"></p>
 
-Huggies Natural Care
+<div class="navegacao">
 
-</p>
+<button class="voltar" onclick="mostrar(3)">← Voltar</button>
 
-<a class="btn" href="#confirmacao">
+<button onclick="avancarFraldas()">Continuar →</button>
 
-Escolher fraldinhas
+</div>
 
-</a>
+<div class="progresso">○ ○ ○ ● ○ ○</div>
 
 </section>
 
-<hr>
+<!-- TELA 5: CONFIRMAÇÃO -->
 
-<section id="confirmacao">
+<section class="tela" id="tela5">
 
-<div class="ornament">✧</div>
+<div class="ornamento">✧</div>
 
 <h2>Confirme sua presença</h2>
 
@@ -500,103 +532,111 @@ Escolher fraldinhas
 
 <form id="rsvp">
 
-<input type="hidden" name="palpite" id="palpite">
+<label>Nome do responsável
 
-<label>
-
-Nome do responsável
-
-<input name="familia" required>
+<input name="familia" autocomplete="name" required>
 
 </label>
 
-<label>
-
-Quantidade de adultos
+<label>Quantidade de adultos
 
 <input name="adultos" type="number" min="1" max="76" value="1" required>
 
 </label>
 
-<label>
-
-Quantidade de crianças
+<label>Quantidade de crianças
 
 <input name="criancas" type="number" min="0" max="76" value="0" required>
 
 </label>
 
-<h2>Escolha suas fraldinhas</h2>
+<p class="erro" id="erroConfirmacao" role="alert"></p>
 
-<div id="presentes"></div>
+<div class="navegacao">
 
-<button type="button" onclick="adicionar()">
+<button type="button" class="voltar" onclick="mostrar(4)">← Voltar</button>
 
-+ Adicionar fraldinhas
+<button type="submit">Confirmar presença</button>
 
-</button>
-
-<p>
-
-<button type="submit">
-
-Confirmar presença
-
-</button>
-
-</p>
-
-<p id="mensagem" role="status"></p>
+</div>
 
 </form>
 
-<p class="note">
+<p class="nota">Versão demonstrativa. Os dados ainda não serão registrados.</p>
 
-Versão demonstrativa. As confirmações e reservas ainda não são registradas.
-
-</p>
+<div class="progresso">○ ○ ○ ○ ● ○</div>
 
 </section>
 
-<footer>
+<!-- TELA 6: AGRADECIMENTO -->
 
-<div class="ornament">♡</div>
+<section class="tela" id="tela6">
 
-<p>Mal podemos esperar para compartilhar esse momento com vocês!</p>
+<div class="ornamento">♡</div>
+
+<h2>Até breve!</h2>
+
+<p>Mal podemos esperar para compartilhar esse momento tão especial com vocês.</p>
 
 <hr>
 
 <p>Com carinho,</p>
 
-<p class="signature">
-
-Geovana &amp; Michael
-
-</p>
+<p class="assinatura">Geovana &amp; Michael</p>
 
 <p>e nosso pequeno grande amor.</p>
 
-</footer>
+<div class="ornamento">❦</div>
+
+<p class="nota">Demonstração concluída. Nenhuma confirmação, voto ou reserva foi registrada.</p>
+
+<div class="navegacao">
+
+<button class="voltar" onclick="mostrar(5)">← Voltar</button>
+
+<button onclick="mostrar(1)">Rever convite</button>
+
+</div>
+
+<div class="progresso">○ ○ ○ ○ ○ ●</div>
+
+</section>
 
 <script>
 
+let palpite='';
+
 const limites={P:4,M:15,G:15,XG:3};
+
+function mostrar(numero){
+
+document.querySelectorAll('.tela').forEach(tela=>{
+
+tela.classList.remove('ativa');
+
+});
+
+document.getElementById('tela'+numero).classList.add('ativa');
+
+window.scrollTo(0,0);
+
+}
 
 function votar(nome){
 
-document.getElementById('palpite').value=nome;
+palpite=nome;
 
-document.getElementById('votoMensagem').textContent=
+document.getElementById('votoMensagem').textContent='Seu palpite: '+nome+'!';
 
-'Seu palpite: '+nome+'!';
+['Vicente','Aurora'].forEach(opcao=>{
 
-document.getElementById('vVicente').classList.toggle(
+const botao=document.getElementById('v'+opcao);
 
-'selected',nome==='Vicente');
+botao.classList.toggle('selecionado',opcao===nome);
 
-document.getElementById('vAurora').classList.toggle(
+botao.setAttribute('aria-pressed',String(opcao===nome));
 
-'selected',nome==='Aurora');
+});
 
 }
 
@@ -604,7 +644,7 @@ function adicionar(){
 
 const caixa=document.createElement('div');
 
-caixa.className='gift';
+caixa.className='presente';
 
 caixa.innerHTML=`
 
@@ -648,17 +688,13 @@ caixa.innerHTML=`
 
 </label>
 
-<button type="button" class="remover">
-
-Remover
-
-</button>
+<button type="button" class="voltar remover">Remover</button>
 
 `;
 
 caixa.querySelector('.remover').onclick=()=>{
 
-if(document.querySelectorAll('.gift').length>1){
+if(document.querySelectorAll('.presente').length>1){
 
 caixa.remove();
 
@@ -670,17 +706,27 @@ document.getElementById('presentes').appendChild(caixa);
 
 }
 
-adicionar();
-
-document.getElementById('rsvp').onsubmit=e=>{
-
-e.preventDefault();
+function validarFraldas(){
 
 const totais={P:0,M:0,G:0,XG:0};
 
-const mensagem=document.getElementById('mensagem');
+const erro=document.getElementById('erroFraldas');
 
-for(const item of document.querySelectorAll('.gift')){
+erro.textContent='';
+
+for(const item of document.querySelectorAll('.presente')){
+
+for(const campo of item.querySelectorAll('input,select')){
+
+if(!campo.checkValidity()){
+
+erro.textContent='Confira o tamanho, a marca e a quantidade das fraldinhas.';
+
+return false;
+
+}
+
+}
 
 const tamanho=item.querySelector('.tamanho').value;
 
@@ -690,21 +736,67 @@ totais[tamanho]+=quantidade;
 
 if(totais[tamanho]>limites[tamanho]){
 
-mensagem.textContent=
+erro.textContent='A quantidade escolhida ultrapassa o limite inicial do tamanho '+tamanho+'.';
 
-'A quantidade selecionada ultrapassa o limite inicial do tamanho '+tamanho+'.';
+return false;
+
+}
+
+}
+
+return true;
+
+}
+
+function avancarFraldas(){
+
+if(validarFraldas()) mostrar(5);
+
+}
+
+document.getElementById('rsvp').onsubmit=evento=>{
+
+evento.preventDefault();
+
+const dados=new FormData(evento.target);
+
+const adultos=Number(dados.get('adultos'));
+
+const criancas=Number(dados.get('criancas'));
+
+const erro=document.getElementById('erroConfirmacao');
+
+erro.textContent='';
+
+if(!dados.get('familia').trim()){
+
+erro.textContent='Informe o nome do responsável.';
 
 return;
 
 }
 
+if(adultos+criancas>76){
+
+erro.textContent='Confira a quantidade de convidados.';
+
+return;
+
 }
 
-mensagem.textContent=
+if(!validarFraldas()){
 
-'Prévia preenchida com sucesso! Nenhuma confirmação ou reserva foi registrada.';
+mostrar(4);
+
+return;
+
+}
+
+mostrar(6);
 
 };
+
+adicionar();
 
 </script>
 
